@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestor de Estudiantes | AHD2</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+  <!-- ==========================================
+       ENCABEZADO DEL SISTEMA
+       ========================================== -->
+  <header class="encabezado">
+    <div class="encabezado-contenido">
+      <h1>Gestor de Estudiantes</h1>
+      <p>AHD2 — JavaScript Dinámico | Intecap CQH</p>
+    </div>
+    <!-- Contador de registros (lo actualiza JavaScript) -->
+    <div class="badge-contador">
+      <span id="contadorTotal">0</span>
+      <small>estudiantes</small>
+    </div>
+  </header>
+
+  <main class="contenido-principal">
+
+    <!-- ==========================================
+         COLUMNA IZQUIERDA: FORMULARIO DE REGISTRO
+         ========================================== -->
+    <aside class="panel-formulario">
+
+      <h2 class="panel-titulo">Nuevo Registro</h2>
+
+      <!-- El formulario llama a JavaScript cuando se envía -->
+      <form id="formEstudiante">
+
+        <!-- CAMPO: Nombre -->
+        <div class="campo-grupo">
+          <label for="inputNombre">Nombre completo:</label>
+          <input
+            type="text"
+            id="inputNombre"
+            placeholder="Ej: Ana García Pérez"
+            maxlength="60"
+            autocomplete="off"
+          >
+          <!-- Mensaje de error (oculto por defecto, JS lo muestra) -->
+          <span class="msg-error" id="errorNombre"></span>
+        </div>
+
+        <!-- CAMPO: Sección -->
+        <div class="campo-grupo">
+          <label for="selectSeccion">Sección:</label>
+          <select id="selectSeccion">
+            <option value="">-- Seleccionar --</option>
+            <option value="A">Sección A</option>
+            <option value="B">Sección B</option>
+            <option value="C">Sección C</option>
+            <option value="D">Sección D</option>
+          </select>
+          <span class="msg-error" id="errorSeccion"></span>
+        </div>
+
+        <!-- CAMPO: Nota -->
+        <div class="campo-grupo">
+          <label for="inputNota">Nota (0 — 100):</label>
+          <input
+            type="number"
+            id="inputNota"
+            placeholder="Ej: 75"
+            min="0"
+            max="100"
+            step="1"
+          >
+          <span class="msg-error" id="errorNota"></span>
+        </div>
+
+        <!-- BOTONES -->
+        <div class="grupo-botones">
+          <button type="submit"  class="btn btn-primario">Registrar</button>
+          <button type="button" class="btn btn-secundario" id="btnLimpiar">Limpiar</button>
+        </div>
+
+      </form>
+
+    </aside>
+
+    <!-- ==========================================
+         COLUMNA DERECHA: ESTADISTICAS + TABLA
+         ========================================== -->
+    <section class="panel-datos">
+
+      <!-- TARJETAS DE ESTADISTICAS -->
+      <!-- Los valores (0) los actualiza JavaScript -->
+      <div class="tarjetas-stats">
+
+        <div class="stat-card stat-total">
+          <span class="stat-valor" id="statTotal">0</span>
+          <span class="stat-etiqueta">Total</span>
+        </div>
+
+        <div class="stat-card stat-promedio">
+          <span class="stat-valor" id="statPromedio">0.00</span>
+          <span class="stat-etiqueta">Promedio</span>
+        </div>
+
+        <div class="stat-card stat-aprobados">
+          <span class="stat-valor" id="statAprobados">0</span>
+          <span class="stat-etiqueta">Aprobados</span>
+        </div>
+
+        <div class="stat-card stat-reprobados">
+          <span class="stat-valor" id="statReprobados">0</span>
+          <span class="stat-etiqueta">Reprobados</span>
+        </div>
+
+      </div>
+
+      <!-- BARRA DE PROGRESO -->
+      <div class="barra-progreso-contenedor">
+        <span id="textoProgreso">0% aprobados</span>
+        <div class="barra-fondo">
+          <!-- El ancho de esta barra lo cambia JavaScript con style.width -->
+          <div class="barra-relleno" id="barraProgreso" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- FILTROS -->
+      <div class="filtros">
+        <span class="filtros-etiqueta">Mostrar:</span>
+        <!-- data-filtro: valor que lee JavaScript para filtrar -->
+        <button class="btn-filtro activo" data-filtro="todos">Todos</button>
+        <button class="btn-filtro"        data-filtro="aprobados">Aprobados</button>
+        <button class="btn-filtro"        data-filtro="reprobados">Reprobados</button>
+      </div>
+
+      <!-- TABLA DE ESTUDIANTES -->
+      <div class="tabla-contenedor">
+        <table class="tabla-estudiantes">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nombre</th>
+              <th>Sección</th>
+              <th>Nota</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <!-- El tbody lo llena JavaScript dinámicamente -->
+          <tbody id="cuerpoTabla">
+            <!-- VACIO: JavaScript agregará las filas aquí -->
+          </tbody>
+        </table>
+        <!-- Mensaje cuando no hay datos -->
+        <p class="tabla-vacia" id="mensajeVacio">
+          No hay estudiantes registrados. Usa el formulario para agregar el primero.
+        </p>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer class="pie-pagina">
+    <p>Gestor de Estudiantes — AHD2 | Ing. Guilmar Urizar — Intecap CQH</p>
+  </footer>
+
+  <!-- El script va ANTES de cerrar body para que el HTML ya esté listo -->
+  <script src="js/main.js"></script>
+
+</body>
+</html>
